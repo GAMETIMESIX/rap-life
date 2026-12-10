@@ -1,0 +1,9 @@
+{
+  "name": "RAP LIFE \u2014 Artist & City Simulator",
+  "short_name": "RAP LIFE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "description": "A personal rapper-life simulation."
+}

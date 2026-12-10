@@ -130,7 +130,7 @@ function createWorld(form){
   const d=new FormData(form),birth=d.get('birthDate');
   if(!birth){toast('Choose a real birth date first.');return}
   const year=dateObj(birth).getFullYear();
-  const w={id:uid(),name:d.get('worldName').trim()||'My World',startDate:birth,currentDate:birth,city:d.get('city'),cities:[d.get('city')],createdAt:new Date().toISOString(),wealth:d.get('wealth'),history:[],people:[],characters:[],activeCharacterId:null,developments:[],institutions:[],landmarks:[],products:[],culture:{artists:[],brands:[],teams:[]},technologyProgress:Math.max(0,year-1850)};
+  const w={id:uid(),name:d.get('worldName').trim()||'My World',startDate:birth,currentDate:birth,clockDay:dateObj(birth).getDate(),city:d.get('city'),cities:[d.get('city')],createdAt:new Date().toISOString(),wealth:d.get('wealth'),history:[],people:[],characters:[],activeCharacterId:null,developments:[],institutions:[],landmarks:[],products:[],culture:{artists:[],brands:[],teams:[]},technologyProgress:Math.max(0,year-1850)};
   const person=createCharacter(w,d.get('first').trim(),d.get('last').trim(),birth,d.get('personality'),d.get('family'),d.get('wealth'));
   w.characters.push(person);w.activeCharacterId=person.id;
   w.people.push(person);
@@ -150,11 +150,11 @@ function addAnotherLife(form){
   addHistory(w,w.currentDate,'A new playable life begins',person.firstName+' '+person.lastName+' is now being played. Born '+niceDate(birth)+'.','life');
   save();closeModal();tab='life';render();toast('New life added to this world.');
 }
-function nextMonth(value){
-  const d=dateObj(value),year=d.getFullYear(),month=d.getMonth(),day=d.getDate();
+function nextMonth(value,anchorDay){
+  const d=dateObj(value),year=d.getFullYear(),month=d.getMonth();
   const targetYear=year+(month===11?1:0),targetMonth=(month+1)%12;
   const last=new Date(targetYear,targetMonth+1,0,12).getDate();
-  return new Date(targetYear,targetMonth,Math.min(day,last),12);
+  return new Date(targetYear,targetMonth,Math.min(anchorDay||d.getDate(),last),12);
 }
 function birthdayFor(w,c,previous,next){
   const birth=dateObj(c.birthDate),p=dateObj(previous),n=dateObj(next);
@@ -162,8 +162,9 @@ function birthdayFor(w,c,previous,next){
   if(p.getFullYear()===n.getFullYear()&&p.getMonth()===n.getMonth())return false;
   return true;
 }
-function birthdayEvent(w,c){
-  const age=ageAt(c.birthDate,w.currentDate);c.age=age;
+function birthdayEvent(w,c,eventDate){
+  eventDate=eventDate||w.currentDate;
+  const age=ageAt(c.birthDate,eventDate);c.age=age;
   let title='Birthday: '+age+' years old';
   let detail='Another year has passed. Your experiences, relationships, and circumstances continue to shape your life.';
   let emotion='Reflective',change=1;
@@ -174,9 +175,9 @@ function birthdayEvent(w,c){
   else if(age===18){title='A new chapter of adulthood';detail='More responsibilities and choices become available. The exact rights and obligations depend on the world’s laws and era.';emotion='Anticipation';change=2}
   else if(age===21){title='Early adulthood';detail='Your opportunities and responsibilities continue to change as you establish your own direction.';emotion='Confident';change=2}
   else if(age===65){title='A later-life milestone';detail='Retirement, work, family, health, and personal purpose may take on new meaning.';emotion='Reflective';change=0}
-  addHistory(w,w.currentDate,title,detail,'birthday');
-  if(c.id===w.activeCharacterId){setFeeling(c,emotion,change);addMemory(c,w.currentDate,title,detail,emotion,age===1||age===18?3:2)}
-  else{setFeeling(c,'Reflective',0);addMemory(c,w.currentDate,title,'A birthday passes in this person’s life. Their story continues alongside the world.', 'Reflective',1)}
+  addHistory(w,eventDate,title,detail,'birthday');
+  if(c.id===w.activeCharacterId){setFeeling(c,emotion,change);addMemory(c,eventDate,title,detail,emotion,age===1||age===18?3:2)}
+  else{setFeeling(c,'Reflective',0);addMemory(c,eventDate,title,'A birthday passes in this person’s life. Their story continues alongside the world.', 'Reflective',1)}
 }
 function yearPulse(w,year){
   w.people.forEach(p=>{
@@ -200,11 +201,11 @@ function advanceMonths(count){
   const w=world(),c=character();if(!w||!c)return;
   const starting=w.currentDate;
   for(let i=0;i<count;i++){
-    const previous=w.currentDate,next=dateString(nextMonth(previous));
+    const previous=w.currentDate,nextDate=nextMonth(previous,w.clockDay),next=dateString(nextDate);
     w.currentDate=next;
     const prevYear=dateObj(previous).getFullYear(),nextYear=dateObj(next).getFullYear();
     if(nextYear!==prevYear)yearPulse(w,nextYear);
-    w.characters.forEach(person=>{if(birthdayFor(w,person,previous,next))birthdayEvent(w,person)});
+    w.characters.forEach(person=>{if(birthdayFor(w,person,previous,next)){const bd=dateObj(person.birthDate),last=new Date(nextYear,bd.getMonth()+1,0,12).getDate(),eventDate=dateString(new Date(nextYear,bd.getMonth(),Math.min(bd.getDate(),last),12));birthdayEvent(w,person,eventDate)}});
   }
   const label=count===1?'one month':count===6?'six months':count===12?'one year':count+' months';
   addHistory(w,w.currentDate,'Time moved forward','The world advanced '+label+' from '+niceDate(starting)+'.','time');

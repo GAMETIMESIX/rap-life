@@ -297,5 +297,6 @@ function exportSave(){
   a.href=url;a.download='life-simulation-save-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Save backup downloaded.');
 }
 $('#export-save').addEventListener('click',exportSave);
+$('#worlds-button').addEventListener('click',()=>{db.activeWorldId=null;save();render()});
 render();
 })();

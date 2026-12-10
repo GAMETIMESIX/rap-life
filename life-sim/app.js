@@ -24,7 +24,7 @@ function character(){const w=world();return w?w.characters.find(c=>c.id===w.acti
 function dateObj(value){return new Date(value + 'T12:00:00')}
 function dateString(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
 function niceDate(value, opts){return dateObj(value).toLocaleDateString('en-US',opts||{month:'long',day:'numeric',year:'numeric'})}
-function ageAt(birth, now){const b=dateObj(birth),n=dateObj(now);let age=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))age--;return Math.max(0,age)}
+function ageAt(birth, now){const b=dateObj(birth),n=dateObj(now);let age=n.getFullYear()-b.getFullYear();const leap=b.getMonth()===1&&b.getDate()===29,year=n.getFullYear(),leapYear=year%4===0&&(year%100!==0||year%400===0),birthdayDay=leap&&!leapYear?28:b.getDate();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<birthdayDay))age--;return Math.max(0,age)}
 function lifeStage(age){if(age<1)return 'Infancy';if(age<3)return 'Toddlerhood';if(age<6)return 'Early childhood';if(age<13)return 'Childhood';if(age<18)return 'Adolescence';if(age<26)return 'Young adulthood';if(age<60)return 'Adulthood';return 'Older adulthood'}
 function era(year){
   if(year<1900)return 'Late 19th century';

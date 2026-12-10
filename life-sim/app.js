@@ -362,7 +362,7 @@ function createProject(form){
   const revenue=type==='business'?120:type==='brand'?45:type==='product'?70: type==='building'?180: type==='music'?15:0;
   const project={id:uid(),ownerId:c.id,ownerName:c.firstName+' '+c.lastName,type,name,description,createdDate:w.currentDate,status:type==='music'||type==='invention'?'In development':'Operating',startupCost:cost,monthlyRevenue:revenue,totalRevenue:0,city:c.city||w.city};
   w.projects.unshift(project);c.stats.creativity=clamp(c.stats.creativity+5,0,100);c.stats.practical=clamp(c.stats.practical+2,0,100);
-  addMemory(c,'A new project begins','You created '+name+'. The project is now part of your story.','Inspired',3);addHistory(w,w.currentDate,'A new creation: '+name,c.firstName+' started a '+type+' project. '+(description||'Its future is still unfolding.'),'creation');
+  addMemory(c,w.currentDate,'A new project begins','You created '+name+'. The project is now part of your story.','Inspired',3);addHistory(w,w.currentDate,'A new creation: '+name,c.firstName+' started a '+type+' project. '+(description||'Its future is still unfolding.'),'creation');
   save();closeModal();render();toast(name+' has been created.');
 }
 function openCreateProject(){

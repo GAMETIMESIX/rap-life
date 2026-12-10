@@ -80,7 +80,7 @@ function setFeeling(person, emotion, shift){
 }
 function rollLifeExpectancy(){const n=Math.random();if(n<0.006)return 105;if(n<0.02)return 100;if(n<0.12)return pick([92,94,96,98]);return pick([68,72,76,80,84,88,90])}
 function createPerson(first,last,birthDate,personality,wealth,role){
-  return {id:uid(),firstName:first,lastName:last,birthDate,personality,role,wealth,emotionalState:{moodScore:60+Math.floor(Math.random()*26),mood:'Content',currentEmotion:'Calm'},memories:[],relationships:{},traits:[personality],stats:{knowledge:0,creativity:0,social:0,practical:0,health:75},education:'Not yet school age',lifeExpectancy:rollLifeExpectancy(),lifeStatus:'Alive'};
+  return {id:uid(),firstName:first,lastName:last,birthDate,personality,role,wealth,finances:{cash:wealth==='limited'?10:wealth==='working'?25:wealth==='middle'?75:150,bank:0,debt:0,lifetimeEarnings:0},emotionalState:{moodScore:60+Math.floor(Math.random()*26),mood:'Content',currentEmotion:'Calm'},memories:[],relationships:{},traits:[personality],stats:{knowledge:0,creativity:0,social:0,practical:0,health:75},education:'Not yet school age',lifeExpectancy:rollLifeExpectancy(),lifeStatus:'Alive'};
 }
 function ensurePerson(p){ensureEconomy(p);p.stats=p.stats||{knowledge:0,creativity:0,social:0,practical:0,health:75};p.education=p.education||'Not yet school age';p.lifeExpectancy=p.lifeExpectancy||rollLifeExpectancy();p.lifeStatus=p.lifeStatus||'Alive';return p}
 function applyActionStats(p,kind,age){ensurePerson(p);if(kind==='learn'){p.stats.knowledge=clamp(p.stats.knowledge+(age<6?1:age<18?3:2),0,100);p.stats.creativity=clamp(p.stats.creativity+1,0,100)}if(kind==='family'){p.stats.social=clamp(p.stats.social+2,0,100);p.stats.health=clamp(p.stats.health+1,0,100)}if(kind==='community'){p.stats.social=clamp(p.stats.social+3,0,100);p.stats.practical=clamp(p.stats.practical+1,0,100)}}
@@ -191,7 +191,6 @@ function birthdayEvent(w,c,eventDate){
 }
 function yearPulse(w,year){
   w.people.forEach(p=>{
-    if(p.role==='Playable character')return;
     const shift=Math.floor(Math.random()*9)-4;
     setFeeling(p,pick(['Focused','Tired','Hopeful','Irritated','Calm']),shift);
     if(Math.random()<0.18){

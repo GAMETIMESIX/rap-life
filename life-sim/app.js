@@ -242,7 +242,7 @@ function startingCash(wealth,age){const base={limited:40,working:120,middle:450,
 function ensureEconomy(p){p.finances=p.finances||{cash:startingCash(p.wealth||'working',ageAt(p.birthDate,world()?.currentDate||p.birthDate)),bank:0,debt:0,lifetimeEarnings:0};p.finances.cash=Number(p.finances.cash)||0;p.finances.bank=Number(p.finances.bank)||0;p.finances.debt=Number(p.finances.debt)||0;p.finances.lifetimeEarnings=Number(p.finances.lifetimeEarnings)||0;return p.finances}
 function monthlyWorldEconomy(w){
   w.people.forEach(p=>{ensurePerson(p);const f=ensureEconomy(p);if(p.lifeStatus==='Deceased')return;const age=ageAt(p.birthDate,w.currentDate);if(age<18)return;
-    if(p.occupation){const annual={limited:21000,working:34000,middle:57000,wealthy:105000}[p.wealth]||32000;const salary=Math.round(annual/12);const living=Math.round(salary*(p.wealth==='wealthy'?.48:.68));f.cash+=salary-living;f.lifetimeEarnings+=salary;}
+    if(p.occupation){const annual={limited:21000,working:34000,middle:57000,wealthy:105000}[p.wealth]||32000;const salary=Math.round(annual/12);const living=Math.round(salary*(p.wealth==='wealthy' ? 0.48 : 0.68));f.cash+=salary-living;f.lifetimeEarnings+=salary;}
     if(f.debt>0){const interest=Math.max(1,Math.round(f.debt*.012));f.debt+=interest;const payment=Math.min(f.cash,Math.round(f.debt*.04));f.cash-=payment;f.debt-=payment;}
     f.cash=Math.max(0,Math.min(f.cash,999999999));
   });

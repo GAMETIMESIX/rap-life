@@ -1,0 +1,26 @@
+name: Validate life simulation
+
+on:
+  push:
+    branches: [life-sim-foundation]
+    paths:
+      - 'life-sim/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'life-sim/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check prototype JavaScript syntax
+        run: node --check life-sim/app.js
+      - name: Check original prototype JavaScript syntax
+        run: node --check app.js

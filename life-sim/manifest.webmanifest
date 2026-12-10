@@ -1,0 +1,9 @@
+{
+  "name": "Life Simulation",
+  "short_name": "Life Sim",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#11151b",
+  "theme_color": "#11151b",
+  "description": "A persistent, evolving life simulation."
+}

@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+// Life simulation feature branch: syntax validation runs on this branch.
 const STORE = 'life-sim-worlds-v1';
 const $ = selector => document.querySelector(selector);
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2));

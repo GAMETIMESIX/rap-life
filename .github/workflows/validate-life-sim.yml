@@ -2,7 +2,7 @@ name: Validate life simulation
 
 on:
   push:
-    branches: [life-sim-foundation]
+    branches: [life-sim-foundation, life-sim-second-pass]
     paths:
       - 'life-sim/**'
   pull_request:

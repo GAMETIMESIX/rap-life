@@ -3,29 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#12151b">
+  <meta name="theme-color" content="#09090d">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Life Sim">
-  <title>Life Simulation</title>
+  <meta name="apple-mobile-web-app-title" content="ROOM">
+  <title>ROOM — Listening Space</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
+  <main class="app">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Life Simulation home"><span class="brand-mark">L</span><span><strong>LIFE SIMULATION</strong><small>A WORLD THAT OUTLIVES YOU</small></span></a>
-      <div class="top-actions"><button id="worlds-button" class="quiet-button" type="button">All worlds</button><button id="export-save" class="quiet-button" type="button">Export save</button></div>
+      <a class="wordmark" href="./" aria-label="ROOM home"><span class="mark">R</span><span>ROOM<small>POCKET LISTENING SPACE</small></span></a>
+      <div class="top-actions"><span class="status"><i></i> SET DESIGN</span><button class="icon-button" id="fullscreen" aria-label="Toggle fullscreen">⛶</button></div>
     </header>
-    <main id="screen" class="screen" aria-live="polite"></main>
-    <nav id="main-nav" class="bottom-nav" aria-label="Main navigation">
-      <button data-tab="life" class="active">Life</button>
-      <button data-tab="family">Family</button>
-      <button data-tab="history">History</button>
-      <button data-tab="world">World</button>
-    </nav>
-  </div>
-  <div id="modal-root"></div>
+    <section class="stage-wrap" aria-label="Listening room preview">
+      <div class="scene" id="scene" data-light="soft" data-motion="on">
+        <div class="ceiling"></div>
+        <div class="back-wall">
+          <div class="wall-glow glow-left"></div><div class="wall-glow glow-right"></div>
+          <div class="wall-panel panel-left"></div><div class="wall-panel panel-right"></div>
+          <div class="room-sign">A ROOM FOR SOUND</div>
+          <div class="light-beam beam-left"></div><div class="light-beam beam-right"></div>
+          <div class="stage-platform"><div class="platform-top"></div><div class="platform-front"></div></div>
+          <div class="character" aria-label="Animated placeholder character">
+            <div class="shadow"></div><div class="legs"><i></i><i></i></div>
+            <div class="body"><div class="arm arm-left"></div><div class="arm arm-right"></div><div class="shirt-mark">6</div></div>
+            <div class="neck"></div><div class="head"><div class="hair"></div><i class="eye eye-left"></i><i class="eye eye-right"></i></div>
+          </div>
+          <div class="prop prop-left" data-prop="speaker"><span></span><i></i><i></i></div>
+          <div class="prop prop-right" data-prop="plant"><i></i><i></i><i></i><span></span></div>
+          <div class="floor"></div>
+          <div class="floor-line"></div>
+          <div class="ambient-dust dust-one"></div><div class="ambient-dust dust-two"></div><div class="ambient-dust dust-three"></div>
+        </div>
+        <div class="scene-caption"><span>ROOM 001</span><span>EMPTY CREATIVE SPACE</span></div>
+      </div>
+    </section>
+    <section class="editor">
+      <div class="editor-heading"><div><p class="eyebrow">SET BUILDER · FIRST PASS</p><h1>Build the room.</h1><p class="intro">A blank foundation for every listening party. Change the atmosphere and start placing the pieces.</p></div><span class="live-pill">PREVIEW</span></div>
+      <div class="control-block">
+        <div class="control-title"><span>01 / LIGHTING</span><small id="light-name">Soft studio</small></div>
+        <div class="choice-row" id="lighting">
+          <button class="choice selected" data-light="soft"><span class="swatch soft"></span>Soft</button>
+          <button class="choice" data-light="violet"><span class="swatch violet"></span>Violet</button>
+          <button class="choice" data-light="amber"><span class="swatch amber"></span>Amber</button>
+          <button class="choice" data-light="blue"><span class="swatch blue"></span>Blue</button>
+          <button class="choice" data-light="dark"><span class="swatch dark"></span>Dark</button>
+        </div>
+      </div>
+      <div class="control-block">
+        <div class="control-title"><span>02 / PROPS</span><small>Toggle objects in the set</small></div>
+        <div class="prop-controls">
+          <button class="toggle active" data-toggle-prop="speaker"><span class="prop-icon">▣</span><span><b>Speaker</b><small>Floor monitor</small></span><i class="switch"></i></button>
+          <button class="toggle active" data-toggle-prop="plant"><span class="prop-icon">✳</span><span><b>Plant</b><small>Corner detail</small></span><i class="switch"></i></button>
+        </div>
+      </div>
+      <div class="control-block">
+        <div class="control-title"><span>03 / ATMOSPHERE</span><small>Subtle movement</small></div>
+        <div class="setting-row"><span><b>Ambient animation</b><small>Light beams and floating dust</small></span><button class="pill-switch active" id="motion-toggle" aria-pressed="true">ON</button></div>
+      </div>
+      <footer class="footer-note">This is the visual foundation. The character, set pieces, and event controls will become customizable as we build.</footer>
+    </section>
+  </main>
   <script src="app.js"></script>
   <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>
 </body>

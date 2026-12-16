@@ -2,24 +2,30 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ROOM">
-<title>ROOM — Listening Space</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>ROOM — Listening Parties</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 </head><body><main class="app">
-<header class="topbar"><a class="wordmark" href="./"><span class="mark">R</span><span>ROOM<small>POCKET LISTENING SPACE</small></span></a><div class="top-actions"><span class="status"><i></i> SET DESIGN</span><button class="icon-button" id="fullscreen" aria-label="Toggle fullscreen">⛶</button></div></header>
-<section class="stage-wrap"><div class="scene" id="scene" data-light="white" data-smoke="on">
-<div class="ceiling"></div><div class="back-wall">
-<div class="wall-panel panel-left"></div><div class="wall-panel panel-right"></div><div class="room-sign">6RIPS / LISTENING ROOM</div>
-<div class="ring-rig"><div class="ring"></div><div class="ring-core"></div><div class="spot-cone"></div></div>
-<div class="stage-platform"><div class="platform-top"></div><div class="platform-front"></div><div class="platform-edge"></div></div>
-<div class="character" aria-label="Animated placeholder 6RIPS character"><div class="shadow"></div><div class="legs"><i></i><i></i></div><div class="body"><div class="arm arm-left"></div><div class="arm arm-right"></div><div class="shirt-mark">6</div></div><div class="neck"></div><div class="head"><div class="hair"></div><i class="eye eye-left"></i><i class="eye eye-right"></i></div></div>
-<button class="speaker speaker-left" data-speaker aria-label="Play or pause audio" aria-pressed="false"><span class="speaker-light"></span><i class="woofer woofer-large"></i><i class="woofer woofer-small"></i><span class="speaker-label">TAP TO PLAY</span></button>
-<button class="speaker speaker-right" data-speaker aria-label="Play or pause audio" aria-pressed="false"><span class="speaker-light"></span><i class="woofer woofer-large"></i><i class="woofer woofer-small"></i><span class="speaker-label">TAP TO PLAY</span></button>
-<div class="smoke smoke-one"></div><div class="smoke smoke-two"></div><div class="smoke smoke-three"></div><div class="smoke smoke-four"></div>
-<div class="floor"></div><div class="floor-line"></div><div class="scene-caption"><span>ROOM 001</span><span>STAGE STUDY / 01</span></div>
-</div></div></section>
-<section class="editor"><div class="editor-heading"><div><p class="eyebrow">SET BUILDER · VISUAL STUDY</p><h1>The stage.</h1><p class="intro">A focused performance space. Set the light, tap a speaker to test the playback interaction, and shape the atmosphere.</p></div><span class="live-pill">PREVIEW</span></div>
+<header class="topbar"><a class="wordmark" href="./" aria-label="ROOM home"><span class="mark">R</span><span>ROOM<small>LISTENING PARTIES</small></span></a><div class="top-actions"><span class="status"><i></i> ROOM DESIGN / 001</span><button class="icon-button" id="fullscreen" aria-label="Toggle fullscreen">⛶</button></div></header>
+<section class="stage-wrap" aria-label="ROOM environment preview">
+<div class="scene" id="scene" data-light="white" data-smoke="on">
+ <div class="city city-back"></div><div class="city city-front"></div>
+ <div class="room-shell">
+  <div class="wall wall-left"><span class="window window-a"></span><span class="window window-b"></span><span class="wall-trim"></span></div>
+  <div class="wall wall-right"><span class="window window-c"></span><span class="window window-d"></span><span class="wall-trim"></span></div>
+  <div class="room-floor"><div class="floor-grid"></div></div>
+  <div class="room-sign">ROOM <i>001</i></div>
+  <div class="ring-rig"><div class="ring"></div><div class="ring-core"></div><div class="spot-cone"></div></div>
+  <div class="stage-platform"><div class="platform-top"></div><div class="platform-front"></div><div class="platform-edge"></div></div>
+  <div class="character" aria-label="Placeholder artist avatar"><div class="shadow"></div><div class="legs"><i></i><i></i></div><div class="body"><div class="arm arm-left"></div><div class="arm arm-right"></div><div class="shirt-mark">6</div></div><div class="neck"></div><div class="head"><div class="hair"></div><i class="eye eye-left"></i><i class="eye eye-right"></i></div></div>
+  <button class="speaker speaker-left" data-speaker aria-label="Play or pause audio" aria-pressed="false"><span class="speaker-light"></span><i class="woofer woofer-large"></i><i class="woofer woofer-small"></i></button>
+  <button class="speaker speaker-right" data-speaker aria-label="Play or pause audio" aria-pressed="false"><span class="speaker-light"></span><i class="woofer woofer-large"></i><i class="woofer woofer-small"></i></button>
+  <div class="smoke smoke-one"></div><div class="smoke smoke-two"></div><div class="smoke smoke-three"></div>
+ </div>
+ <div class="scene-caption"><span>THE LISTENING ROOM</span><span>ENVIRONMENT STUDY / 01</span></div>
+</div></section>
+<section class="editor"><div class="editor-heading"><div><p class="eyebrow">ROOM / ENVIRONMENT BUILDER</p><h1>Make yourself at home.</h1><p class="intro">A private-feeling miniature venue for artist-led listening parties. This is the first room study; the crowd and live music come next.</p></div><span class="live-pill">DESIGN PREVIEW</span></div>
 <div class="control-block"><div class="control-title"><span>01 / LIGHTING</span><small id="light-name">Soft white</small></div><div class="choice-row" id="lighting">
 <button class="choice selected" data-light="white"><span class="swatch white"></span>Soft white</button><button class="choice" data-light="red"><span class="swatch red"></span>Red</button><button class="choice" data-light="blue"><span class="swatch blue"></span>Blue</button><button class="choice" data-light="dark"><span class="swatch dark"></span>Dark</button></div></div>
-<div class="control-block"><div class="control-title"><span>02 / SPEAKERS</span><small>Tap either speaker in the scene</small></div><div class="setting-row"><span><b id="playback-state">Playback paused</b><small>Speaker tap toggles play / pause · audio file not connected yet</small></span><span class="tap-hint">TAP SPEAKER</span></div></div>
-<div class="control-block"><div class="control-title"><span>03 / ATMOSPHERE</span><small>Light smoke</small></div><div class="setting-row"><span><b>Ambient smoke</b><small>Slow, subtle stage haze</small></span><button class="pill-switch active" id="smoke-toggle" aria-pressed="true">ON</button></div></div>
-<footer class="footer-note">Stage proportions and lighting are the current focus. Character design, real audio playback, crowd presence, and moving stage elements come later.</footer></section>
+<div class="control-block"><div class="control-title"><span>02 / SOUND</span><small>Interact with the room</small></div><div class="setting-row"><span><b id="playback-state">Playback paused</b><small>Tap either speaker to toggle the playback state. Audio is not connected yet.</small></span><span class="tap-hint">TAP SPEAKER</span></div></div>
+<div class="control-block"><div class="control-title"><span>03 / ATMOSPHERE</span><small>Light smoke</small></div><div class="setting-row"><span><b>Ambient haze</b><small>Slow, subtle movement around the stage</small></span><button class="pill-switch active" id="smoke-toggle" aria-pressed="true">ON</button></div></div>
+<footer class="footer-note">Next layers: customizable avatars, guests in the room, a separate posed group portrait, and real listening-party playback.</footer></section>
 </main><script src="app.js"></script><script>if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script></body></html>

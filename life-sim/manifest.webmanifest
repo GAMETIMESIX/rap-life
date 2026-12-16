@@ -1,9 +1,9 @@
 {
-  "name": "Life Simulation",
-  "short_name": "Life Sim",
+  "name": "ROOM — Pocket Listening Space",
+  "short_name": "ROOM",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#11151b",
-  "theme_color": "#11151b",
-  "description": "A persistent, evolving life simulation."
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "description": "A living digital room for listening parties."
 }

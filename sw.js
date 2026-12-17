@@ -1,4 +1,4 @@
-const CACHE = "rap-life-v1";
+const CACHE = "room-root-redirect-v1";
 const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))));
 self.addEventListener("activate", event => event.waitUntil(
